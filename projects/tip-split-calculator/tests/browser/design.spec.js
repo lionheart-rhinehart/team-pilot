@@ -53,12 +53,24 @@ test.describe('depth: nothing is flat', () => {
 
   test('a tip key moves down and its shadow shrinks while held', async ({ page }) => {
     const btn = t(page, 'tip-15');
-    await page.waitForTimeout(900); // let the load ease finish
+    // let the load ease finish: the key's position holds still for 10 frames in a row
+    await page.waitForFunction(() => new Promise((res) => {
+      const el = document.querySelector('[data-testid="tip-15"]');
+      let last = null, same = 0;
+      const tick = () => {
+        const y = el.getBoundingClientRect().top;
+        same = y === last ? same + 1 : 0; last = y;
+        same >= 10 ? res(true) : requestAnimationFrame(tick);
+      };
+      tick();
+    }), null, { timeout: 15000 });
     const before = await btn.evaluate((e) => ({ shadow: getComputedStyle(e).boxShadow, y: e.getBoundingClientRect().top }));
     const box = await btn.boundingBox();
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.down();
-    await page.waitForTimeout(250);
+    // wait for the key's own press transitions, however slow the machine is
+    await expect.poll(() => btn.evaluate((e) => e.getBoundingClientRect().top), { timeout: 10000 }).toBeGreaterThanOrEqual(before.y + 1);
+    await btn.evaluate((e) => Promise.all(e.getAnimations().map((a) => a.finished)));
     const during = await btn.evaluate((e) => ({ shadow: getComputedStyle(e).boxShadow, y: e.getBoundingClientRect().top }));
     await page.mouse.up();
     expect(during.y - before.y).toBeGreaterThanOrEqual(1);
