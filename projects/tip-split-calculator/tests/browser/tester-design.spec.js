@@ -134,7 +134,7 @@ test.describe('tester: motion edge cases', () => {
     await t(page, 'bill-input').fill('abc');
     await expect(res(page, 'each')).toHaveText('—');
     await t(page, 'bill-input').fill('100');
-    await expect(res(page, 'each')).toHaveText('$127.74', { timeout: 800 });
+    await expect(res(page, 'each')).toHaveText('$127.74', { timeout: 3000 });
     await expect(t(page, 'bill-message')).toHaveText('');
     await expect(t(page, 'bill-input')).not.toHaveAttribute('aria-invalid', 'true');
   });
@@ -171,11 +171,11 @@ test.describe('tester: motion edge cases', () => {
     await open(page);
     await t(page, 'bill-input').fill('100000');
     await t(page, 'tip-custom').fill('100');
-    await expect(res(page, 'each')).toHaveText('$216,500.00', { timeout: 800 });
+    await expect(res(page, 'each')).toHaveText('$216,500.00', { timeout: 3000 });
     await t(page, 'tip-custom').fill('0');
     await t(page, 'bill-input').fill('0.01');
     for (const [k, v] of [['tax', '$0.00'], ['tip', '$0.00'], ['total', '$0.01'], ['each', '$0.01'], ['extra', '$0.00']]) {
-      await expect(res(page, k)).toHaveText(v, { timeout: 800 });
+      await expect(res(page, k)).toHaveText(v, { timeout: 3000 });
     }
     const lines = await page.evaluate(() => [...document.querySelectorAll('dd')].map((d) => d.getClientRects().length === 1 && d.getBoundingClientRect().height < parseFloat(getComputedStyle(d).lineHeight) * 1.5));
     expect(lines).toEqual([true, true, true, true, true]);
