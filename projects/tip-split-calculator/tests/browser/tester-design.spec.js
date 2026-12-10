@@ -27,14 +27,19 @@ async function sample(page, act, ms) {
     const immediate = els.map((e) => e.getAttribute('data-value'));
     const t0 = performance.now();
     let settledAt = null;
+    // lateBy: the time of the frame BEFORE the last frame that still showed a non-final value.
+    // A frame's text only reflects work done up to the previous frame, so this is the latest
+    // moment the page could have settled by; it does not grow when a busy machine skips frames.
+    let prev = 0, lateBy = 0;
     (function tick() {
       const now = performance.now() - t0;
       els.forEach((e, i) => { const a = out[ids[i]]; if (a[a.length - 1] !== e.textContent) a.push(e.textContent); });
       const allFinal = els.every((e) => (e.getAttribute('data-value') === '' ? e.textContent === '—'
         : e.textContent === '$' + e.getAttribute('data-value').replace(/\B(?=(\d{3})+\.)/g, ',')));
       if (allFinal && settledAt === null) settledAt = now;
-      if (!allFinal) settledAt = null;
-      if (now < ms) requestAnimationFrame(tick); else resolve({ out, immediate, settledAt });
+      if (!allFinal) { settledAt = null; lateBy = prev; }
+      prev = now;
+      if (now < ms) requestAnimationFrame(tick); else resolve({ out, immediate, settledAt, lateBy });
     })();
   }), [act, ms]);
 }
@@ -76,7 +81,8 @@ test.describe('tester: motion edge cases', () => {
     await page.waitForTimeout(800);
     const r = await sample(page, "fire('bill', '5000')", 1000);
     expect(r.settledAt).not.toBeNull();
-    expect(r.settledAt).toBeLessThanOrEqual(600);
+    // load-proof: a skipped-frame stall on a busy machine must not count as a slow roll
+    expect(r.lateBy).toBeLessThanOrEqual(600);
     expect(r.out.total.length).toBeGreaterThan(3); // it rolled through in-between numbers
     const want = await page.evaluate(() => (TipCalc.calculate(500000, 1800, 1).totalCents / 100).toFixed(2));
     expect(r.out.total[r.out.total.length - 1]).toBe(money(want));

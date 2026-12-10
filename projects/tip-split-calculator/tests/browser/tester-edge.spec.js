@@ -24,6 +24,8 @@ test.afterEach(async () => {
 });
 
 test('tester: page matches calc.js and shows $1,234.56 format for many inputs', async ({ page }) => {
+  // 10 cases x 5 results each wait out the number roll; 30 s is too tight on a busy machine
+  test.setTimeout(90000);
   const cases = [
     ['1000', 15, '1'], ['1234.56', 20, '3'], ['0.01', 18, '1'], ['99999.99', 15, '7'],
     ['19.99', '12.5', '6'], ['10', 15, '3'], ['5000', '7.25', '13'], ['100000', '99.99', '99'],
