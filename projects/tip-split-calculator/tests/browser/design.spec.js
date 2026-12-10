@@ -8,12 +8,28 @@ const KEYS = ['tax', 'tip', 'total', 'each', 'extra'];
 const t = (page, id) => page.getByTestId(id);
 const res = (page, k) => t(page, 'result-' + k);
 
+// Headless Chromium here gets only 6-30 frames a second for about the first second after a
+// page load, so timing checks wait for steady frames before they start.
+async function warm(page) {
+  await page.evaluate(() => new Promise((resolve) => {
+    let last = performance.now(), good = 0;
+    const t0 = last;
+    (function f() {
+      const now = performance.now();
+      good = now - last < 25 ? good + 1 : 0;
+      last = now;
+      if (good >= 15 || now - t0 > 5000) resolve(); else requestAnimationFrame(f);
+    })();
+  }));
+}
+
 // Pages must stay free of script errors in every test below.
 test.beforeEach(async ({ page }) => {
   page.errors = [];
   page.on('pageerror', (e) => page.errors.push(String(e)));
   page.on('console', (m) => { if (m.type() === 'error') page.errors.push(m.text()); });
   await page.goto('./');
+  await warm(page);
 });
 test.afterEach(async ({ page }) => {
   expect(page.errors).toEqual([]);
@@ -203,8 +219,9 @@ test.describe('animation', () => {
     await expect(res(page, 'total')).toHaveText('$0.01', { timeout: 800 });
     await t(page, 'bill-input').fill('100000');
     await t(page, 'tip-custom').fill('100');
-    await expect(res(page, 'total')).toHaveText('$216,500.00', { timeout: 800 });
-    await expect(res(page, 'each')).toHaveText('$216,500.00', { timeout: 800 });
+    // value-only check; the 800 ms settle time is measured in-page by the roll tests
+    await expect(res(page, 'total')).toHaveText('$216,500.00', { timeout: 3000 });
+    await expect(res(page, 'each')).toHaveText('$216,500.00', { timeout: 3000 });
   });
 
   test('the calculator eases into place once on load and ends at rest', async ({ page }) => {
