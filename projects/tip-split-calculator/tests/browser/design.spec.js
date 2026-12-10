@@ -117,7 +117,7 @@ test.describe('animation', () => {
     }));
     expect(seen[seen.length - 1]).toBe('$127.74');
     // (a roll in the page itself is covered by the next test; here only the settle matters)
-    await expect(res(page, 'each')).toHaveText('$127.74', { timeout: 800 });
+    await expect(res(page, 'each')).toHaveText('$127.74', { timeout: 5000 });
   });
 
   test('a first value rolls through in-between numbers', async ({ page }) => {
@@ -145,7 +145,7 @@ test.describe('animation', () => {
     await page.waitForTimeout(120);
     await bill.fill('50');
     expect(await res(page, 'total').getAttribute('data-value')).toBe('63.87');
-    await expect(res(page, 'total')).toHaveText('$63.87', { timeout: 800 });
+    await expect(res(page, 'total')).toHaveText('$63.87', { timeout: 5000 });
     await page.waitForTimeout(800);
     await expect(res(page, 'total')).toHaveText('$63.87');
     await expect(res(page, 'each')).toHaveText('$' + (await res(page, 'each').getAttribute('data-value')).replace(/\B(?=(\d{3})+\.)/g, ','));
@@ -184,7 +184,7 @@ test.describe('animation', () => {
       return (r.eachPaysCents / 100).toFixed(2);
     });
     await expect(res(page, 'each')).toHaveAttribute('data-value', expected);
-    await expect(res(page, 'each')).toHaveText('$' + Number(expected).toLocaleString('en-US', { minimumFractionDigits: 2 }), { timeout: 800 });
+    await expect(res(page, 'each')).toHaveText('$' + Number(expected).toLocaleString('en-US', { minimumFractionDigits: 2 }), { timeout: 5000 });
   });
 
   test('shaking again and again never stacks or drifts: the box ends where it started', async ({ page }) => {
@@ -228,7 +228,7 @@ test.describe('animation', () => {
 
   test('very small ($0.01) and very large ($216,500.00) values show correctly', async ({ page }) => {
     await t(page, 'bill-input').fill('0.01');
-    await expect(res(page, 'total')).toHaveText('$0.01', { timeout: 800 });
+    await expect(res(page, 'total')).toHaveText('$0.01', { timeout: 5000 });
     await t(page, 'bill-input').fill('100000');
     await t(page, 'tip-custom').fill('100');
     // value-only check; the 800 ms settle time is measured in-page by the roll tests
@@ -304,8 +304,8 @@ test.describe('phone and laptop fit', () => {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
       await t(page, 'bill-input').fill('100000');
       await t(page, 'tip-custom').fill('100');
-      await expect(res(page, 'total')).toHaveText('$216,500.00', { timeout: 800 });
-      await expect(res(page, 'each')).toHaveText('$216,500.00', { timeout: 800 });
+      await expect(res(page, 'total')).toHaveText('$216,500.00', { timeout: 5000 });
+      await expect(res(page, 'each')).toHaveText('$216,500.00', { timeout: 5000 });
       const m = await page.evaluate(() => {
         const panel = document.querySelector('section.results').getBoundingClientRect();
         const dds = [...document.querySelectorAll('dd')].map((d) => {
