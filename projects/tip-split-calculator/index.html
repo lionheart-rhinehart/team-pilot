@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tip &amp; Split Calculator</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <main class="calc">
+    <h1>Tip &amp; Split Calculator</h1>
+
+    <form id="calc-form" novalidate autocomplete="off" onsubmit="return false">
+      <div class="field">
+        <label for="bill">Bill before tax ($)</label>
+        <input id="bill" type="text" inputmode="decimal" data-testid="bill-input" aria-describedby="bill-message">
+        <p id="bill-message" class="message" data-testid="bill-message" aria-live="polite"></p>
+      </div>
+
+      <fieldset class="field">
+        <legend>Tip</legend>
+        <div class="tip-buttons">
+          <button type="button" data-tip="15" data-testid="tip-15" aria-pressed="false">15%</button>
+          <button type="button" data-tip="18" data-testid="tip-18" aria-pressed="true">18%</button>
+          <button type="button" data-tip="20" data-testid="tip-20" aria-pressed="false">20%</button>
+        </div>
+        <label for="tip-custom">Custom tip (%)</label>
+        <input id="tip-custom" type="text" inputmode="decimal" data-testid="tip-custom" aria-describedby="tip-message">
+        <p id="tip-message" class="message" data-testid="tip-message" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="people">Number of people</label>
+        <input id="people" type="text" inputmode="numeric" value="1" data-testid="people-input" aria-describedby="people-message">
+        <p id="people-message" class="message" data-testid="people-message" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <section class="results" aria-label="Results">
+      <dl>
+        <div class="row"><dt>Tax (8.25%)</dt><dd data-testid="result-tax" data-value="">—</dd></div>
+        <div class="row"><dt>Tip</dt><dd data-testid="result-tip" data-value="">—</dd></div>
+        <div class="row"><dt>Total</dt><dd data-testid="result-total" data-value="">—</dd></div>
+        <div class="row"><dt>Each person pays</dt><dd data-testid="result-each" data-value="">—</dd></div>
+        <div class="row"><dt>Extra collected</dt><dd data-testid="result-extra" data-value="">—</dd></div>
+      </dl>
+    </section>
+  </main>
+  <script src="src/calc.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
