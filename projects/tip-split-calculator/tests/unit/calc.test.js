@@ -108,7 +108,6 @@ describe('bill input rules', () => {
     assert.deepEqual(bill('45.50'), { ok: true, cents: 4550 });
     assert.deepEqual(bill('  45.50  '), { ok: true, cents: 4550 });
     assert.deepEqual(bill('19.99'), { ok: true, cents: 1999 });
-    assert.deepEqual(bill('45.500'), { ok: true, cents: 4550 });
   });
 });
 

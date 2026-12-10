@@ -72,7 +72,7 @@
     return {
       negative: m[1] === '-',
       intPart: m[2].replace(/^0+(?=\d)/, '') || '0',
-      frac: frac.replace(/0+$/, ''), // trailing zeros are not extra places
+      frac: frac.replace(/0+$/, ''), // for the cap checks only; place count uses fracRaw
       fracRaw: frac
     };
   }
@@ -93,8 +93,8 @@
     if (p.intPart.length > 7 || intNum > 100000 || (intNum === 100000 && p.frac !== '')) {
       return fail('Bill must be $100,000 or less');
     }
-    if (p.frac.length > 2) return fail('Use dollars and cents, like 45.50');
-    var cents = intNum * 100 + Number((p.frac + '00').slice(0, 2));
+    if (p.fracRaw.length > 2) return fail('Use dollars and cents, like 45.50');
+    var cents = intNum * 100 + Number((p.fracRaw + '00').slice(0, 2));
     return { ok: true, cents: cents };
   }
 
@@ -110,8 +110,8 @@
     if (intNum > 100 || (intNum === 100 && p.frac !== '')) {
       return fail('Tip must be 100% or less');
     }
-    if (p.frac.length > 2) return fail('Use up to 2 decimal places, like 12.5');
-    return { ok: true, hundredths: intNum * 100 + Number((p.frac + '00').slice(0, 2)) };
+    if (p.fracRaw.length > 2) return fail('Use up to 2 decimal places, like 12.5');
+    return { ok: true, hundredths: intNum * 100 + Number((p.fracRaw + '00').slice(0, 2)) };
   }
 
   // Whole numbers only: "3.0" and "2.5" are both "not a whole number".
