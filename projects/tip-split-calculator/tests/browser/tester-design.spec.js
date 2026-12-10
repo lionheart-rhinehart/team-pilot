@@ -146,6 +146,7 @@ test.describe('tester: motion edge cases', () => {
   });
 
   test('repeated shakes never stack: the box never strays further than one shake and ends exactly home', async ({ page }) => {
+    test.setTimeout(60000); // ten real keystrokes are slow on a busy machine
     await open(page);
     await page.waitForTimeout(900);
     const bill = t(page, 'bill-input');
@@ -154,12 +155,15 @@ test.describe('tester: motion edge cases', () => {
     const track = page.evaluate((homeX) => new Promise((resolve) => {
       const el = document.getElementById('bill');
       const x0 = homeX, y0 = el.getBoundingClientRect().top;
-      let maxDx = 0, maxDy = 0;
-      const t0 = performance.now();
+      let maxDx = 0, maxDy = 0, doneAt = null;
+      // Sample until the last key has landed plus 800 ms (more than one 360 ms shake), however
+      // slowly a busy machine delivers the keystrokes, instead of for a fixed wall-clock window.
       (function tick() {
         const r = el.getBoundingClientRect();
         maxDx = Math.max(maxDx, Math.abs(r.left - x0)); maxDy = Math.max(maxDy, Math.abs(r.top - y0));
-        if (performance.now() - t0 < 1500) requestAnimationFrame(tick); else resolve({ maxDx, maxDy });
+        if (doneAt === null && el.value.length >= 10) doneAt = performance.now();
+        if (doneAt === null || performance.now() - doneAt < 800) requestAnimationFrame(tick);
+        else resolve({ maxDx, maxDy });
       })();
     }), home.x);
     for (const ch of 'zzzzzzzzzz') await page.keyboard.type(ch, { delay: 25 });
