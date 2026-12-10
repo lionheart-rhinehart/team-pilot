@@ -21,3 +21,13 @@ Plain look only so far; the luxury design is a later card. Test ids are the `dat
 
 ## Words Cody uses
 - "extra" = extra collected: what everyone's rounded-up shares add up to beyond the total.
+
+## Look and motion ("luxury instrument")
+- Dark graphite body with one brass accent; raised body, raised tip keys, recessed input wells, inset glass Results panel. No flat surfaces (every one has a box-shadow). Device fonts only.
+- Tip keys press down 3 px when clicked; the chosen key stays lit in brass.
+- "Each person pays" is the large hero number; all figures use tabular numerals.
+- Result numbers roll to the new value (about 0.45 s). `data-value` is set first, at once. Changing inputs mid-roll heads to the newest value; an error ends on dashes.
+- A bad box shakes once and its message slides in. Repeats never stack and the box ends where it started.
+- The calculator eases into place once on load.
+- anime.js 5.0.1 comes from `vendor/` (see `vendor/VENDOR.md`). If it fails to load, or `prefers-reduced-motion: reduce` is set, every change is instant and there is no movement.
+- Focus ring is brass on every control. Checked at 390 px and 1440 px wide.
