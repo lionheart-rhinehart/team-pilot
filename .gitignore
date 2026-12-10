@@ -8,3 +8,6 @@ dist/
 build/
 .DS_Store
 .hermes/
+test-results/
+playwright-report/
+.worktrees/
