@@ -142,6 +142,13 @@ Date: 2026-12-09 · Goal: small tip-and-bill-split calculator web page (throwawa
 - Architect checks at lock: layout-check command tested against sample paths (6 bad paths listed, 4 good paths passed, current repo clean). Kanban docs read: a child card receives its parents' completion summary and metadata. NOT verified: whether a card's worktree starts from the previous card's branch, so each card is told to fetch and merge its parent's branch itself.
 - Open: none blocking. Team-wide folder standard stays a later session.
 
+### After lock: repo made public and Pages switched on early (2026-12-10)
+- Cody sent a screenshot of the repo's GitHub Pages settings: Source "Deploy from a branch", branch `main`, folder `/ (root)`.
+- Architect check: `gh api` reports `private: false`, `has_pages: true`. `https://lionheart-rhinehart.github.io/team-pilot/` returns 200 (404 for the first minute). So two of the three one-way doors are already done by Cody, ahead of the planned order (they were planned for after the merge).
+- Architect check: secrets scan over the full history of main and risky-filename scan: no hits. Only branch on origin is `main`.
+- Consequence: every card branch the coder pushes is public from now on. The secrets check on the pull-request card still runs before merge. The publishing approval card now only waits for Cody's merge.
+- PLAN.md not changed: scope is the same; only the order of Cody's own steps changed.
+
 ## Open items
 - LATER (after the pilot): team-wide folder standard and automatic check, modelled on `CLIENTS-STRUCTURE.md`; includes a look at `the-kraken` → Cody + architect, separate planning session.
 - RESOLVED in draft, awaiting lock: design library (anime.js 5.0.1), folder rules and parent folder name (`projects/`), validation rules and wording, card count.

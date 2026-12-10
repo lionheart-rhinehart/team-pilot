@@ -13,3 +13,4 @@ Append-only. Newest at the bottom. Never edit past entries; supersede them with 
 | 2026-12-10 | Team-wide folder standard is deferred to a separate planning session after the pilot, modelled on CLIENTS-STRUCTURE.md. | Cody wants to test the team first and talk the hierarchy through before putting it in place. | Cody |
 | 2026-12-10 | Card set: 5 work cards plus 2 approval cards. Supersedes the 3-or-4 limit in the opening request. | Scope grew (design, publishing, folders); Cody told the architect to decide (batch D). | Architect, delegated by Cody |
 | 2026-12-10 | PLAN.md locked. | Cody said "locked". | Cody |
+| 2026-12-10 | team-pilot made public and GitHub Pages switched on (main, root) before the build, instead of after the merge. | Cody did both himself while asking how; verified by the architect (public, Pages on, site answers, no secrets in history). | Cody |
