@@ -2,7 +2,7 @@
 
 Every feature from the user's point of view, in the words the user would use. Write only what you have seen working; mark the rest `(unverified)`.
 
-Plain look only so far; the luxury design is a later card. Test ids are the `data-testid` attributes in `index.html`.
+Test ids are the `data-testid` attributes in `index.html`.
 
 | Feature (user's words) | Where it is in the app | How to get there | Code entry point | Real-use check |
 |---|---|---|---|---|

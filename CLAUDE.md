@@ -7,7 +7,7 @@
 A throwaway pilot repo for testing the Hermes coding team (architect, coder, tester). It holds several small test projects, one folder each under `projects/`. The first is a tip-and-bill-split calculator web page (`projects/tip-split-calculator/`) for anyone with the link. The plan is `PLAN.md`.
 
 ## Setup
-The project folder does not exist yet; card 1 creates it. Until then these are `(unverified)`:
+Verified 2027-01-01 on this machine (`npm ci` from a clean install, then both test suites pass):
 ```bash
 cd projects/tip-split-calculator
 npm ci
@@ -18,7 +18,7 @@ Requires: Node v26.12.1 and npm 12.2.2 (verified on this machine 2026-12-09). Pl
 Verified on this machine (2026-12-09/10, in a throwaway folder):
 - `node --test` runs and passes a probe test.
 - The machine sets `PLAYWRIGHT_BROWSERS_PATH=/opt/hermes/tools`, which is read-only, so `npx playwright install` fails with `EACCES` unless the variable is overridden. With a writable folder under `/opt/data` the install (about 700 MB) and a browser test pass.
-- `/opt/data/playwright-browsers` does not exist yet. The first card that needs it creates it. It is shared: never delete it.
+- `/opt/data/playwright-browsers` exists and holds Chromium (verified 2027-01-01). It is shared: never delete it.
 - anime.js 5.0.1 `dist/bundles/anime.umd.min.js` loads by plain script tag and animates in the Playwright browser. It exposes a global `anime` object; `anime.animate(...)` is the call.
 
 ## Run / test / lint
@@ -26,13 +26,13 @@ All commands run from `projects/tip-split-calculator/`.
 
 | Task | Command | Last verified |
 |---|---|---|
-| Run | open `index.html` through a local web server | (unverified) created by card 2 |
-| Unit tests | `npm run test:unit` | (unverified) created by card 1 |
-| Browser tests | `npm run test:browser` | (unverified) created by card 2 |
+| Run | `node tests/browser/server.js`, then open http://127.0.0.1:4173/ (set `PORT` to change it) | 2027-01-01: the browser tests start this server and load the page |
+| Unit tests | `npm run test:unit` | 2027-01-01: 36 of 36 pass |
+| Browser tests | `npm run test:browser` | 2027-01-01: 80 of 80 pass (about 2 minutes) |
 | Layout check | see "Layout check" below | 2026-12-10: prints nothing on main |
 | Lint / typecheck | none in this pilot | n/a |
 
-Baseline: there are no tests on main yet, so nothing is failing.
+Baseline (2027-01-01, on the pull-request branch): 36 unit and 80 browser tests, all passing. Nothing is expected to fail.
 
 ## Folder map (strict)
 ```
@@ -85,7 +85,7 @@ Verified 2026-12-10: prints nothing on main; given sample paths it listed `calc.
 6. `projects/<project-name>/FEATURES.md` is updated if a feature was added or changed.
 
 ## How to use it like a user (real-use check)
-`(unverified)` until card 2 exists: serve `projects/tip-split-calculator/` with a local web server, open it in the Playwright browser, type a bill, press each tip button, type a custom tip, change the number of people, and enter one bad value. The machine is headless Linux; there is no screen, so the check is done through Playwright and screenshots.
+Start the server with `node tests/browser/server.js` (from `projects/tip-split-calculator/`), open http://127.0.0.1:4173/ in the Playwright browser, type a bill, press each tip button, type a custom tip, change the number of people, and enter one bad value. The machine is headless Linux; there is no screen, so the check is done through Playwright and screenshots. The browser tests cover these steps (80 passing, 2027-01-01).
 
 ## One-way doors (always need Cody's approval)
 Agreed with Cody on 2026-12-10. A card that touches one is marked [ONE-WAY] and waits for him.
